@@ -14,7 +14,7 @@ PROTO_LINKS   = .prototools config.toml
 GNUPG_LINKS   = gpg-agent.conf pinentry-auto.sh
 HERMES_LINKS  = config.yaml
 
-.PHONY: init deploy uninstall list claude-deploy proto-deploy gnupg-deploy hermes-deploy
+.PHONY: init deploy uninstall list claude-deploy proto-deploy gnupg-deploy hermes-deploy skills-audit
 
 $(VIM_PATH):
 	ln -sfnv $(PWD)/vim $@
@@ -49,3 +49,7 @@ uninstall:
 
 list:
 	@$(foreach val, $(DOTFILES), /bin/ls -dF $(val);)
+
+# 自作スキルの allowlist 漏れを検査（~/.claude/skills と ~/.config/opencode/skills）
+skills-audit:
+	@claude/bin/skills-audit.sh
