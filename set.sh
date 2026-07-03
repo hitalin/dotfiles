@@ -32,6 +32,12 @@ if command -v claude >/dev/null 2>&1 && [ ! -e ~/.claude/ ]; then
   curl -fsSL https://claude.ai/install.sh | bash
 fi
 
+# ctx: 過去のコーディングエージェントのセッション履歴をローカル検索する CLI
+# https://github.com/ctxrs/ctx — Bazel ビルドで nixpkgs 未収録のため公式インストーラを使用
+if ! command -v ctx >/dev/null 2>&1; then
+  curl -fsSL https://ctx.rs/install | sh
+fi
+
 if command -v rye >/dev/null 2>&1 && [ ! -e ~/.rye/ ]; then
   rye init
   rye config --set-bool behavior.use-uv=true
@@ -47,6 +53,9 @@ if command -v uv >/dev/null 2>&1; then
   # pyghidra-mcp (AI-assisted reverse engineering)
   # https://github.com/clearbluejar/pyghidra-mcp
   uv tool install pyghidra-mcp
+  # spec-kit (Spec-Driven Development CLI; `specify` command)
+  # https://github.com/github/spec-kit — 各プロジェクトに /speckit.* コマンドを注入
+  uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v0.12.4
 fi
 
 # Hermes Agent (self-improving AI agent by Nous Research)
