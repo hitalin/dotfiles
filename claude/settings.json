@@ -35,13 +35,10 @@
       "Bash(wget * | sh)",
       "Read(.env*)",
       "Edit(.env*)",
-      "Write(.env*)",
       "Read(**/credentials*)",
       "Edit(**/credentials*)",
-      "Write(**/credentials*)",
       "Read(**/*secret*)",
       "Edit(**/*secret*)",
-      "Write(**/*secret*)",
       "Read(**/.aws/*)",
       "Read(**/.ssh/*)",
       "Read(**/.gnupg/*)"
@@ -136,5 +133,8 @@
   "language": "ja",
   "effortLevel": "high",
   "tui": "fullscreen",
-  "showTurnDuration": true
+  "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
+  "showTurnDuration": true,
+  "model": "claude-fable-5[1m]"
 }
