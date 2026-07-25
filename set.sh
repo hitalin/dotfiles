@@ -56,6 +56,14 @@ if command -v uv >/dev/null 2>&1; then
   # spec-kit (Spec-Driven Development CLI; `specify` command)
   # https://github.com/github/spec-kit — 各プロジェクトに /speckit.* コマンドを注入
   uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v0.12.4
+  # 複式簿記 (plain text accounting) — 帳簿は ghq:hitalin/beancount (private)
+  # beancount v3 が入れるのは bean-check / bean-format / bean-doctor / bean-example のみ。
+  # v3 で bean-query は beanquery に分離されたため個別に入れる
+  # （importer 基盤の beangulp は取り込みを自動化するときに追加）。
+  uv tool install beancount
+  uv tool install beanquery
+  # fava: 帳簿の Web UI（依存に beancount を含むため別 venv になる）
+  uv tool install fava
 fi
 
 # Hermes Agent (self-improving AI agent by Nous Research)
