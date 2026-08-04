@@ -32,14 +32,6 @@ if command -v claude >/dev/null 2>&1 && [ ! -e ~/.claude/ ]; then
   curl -fsSL https://claude.ai/install.sh | bash
 fi
 
-# hallmark: AI 臭さ（AI slop）を排除するデザインスキル
-# https://github.com/Nutlope/hallmark
-# vendored スキルなのでファイルは追跡せず、インストールコマンドのみ管理する。
-# -a claude-code でエージェントを固定し、対話プロンプトを回避する。
-if command -v npx >/dev/null 2>&1 && [ ! -e ~/.claude/skills/hallmark/ ]; then
-  npx -y skills add nutlope/hallmark -g -a claude-code -y
-fi
-
 # ctx: 過去のコーディングエージェントのセッション履歴をローカル検索する CLI
 # https://github.com/ctxrs/ctx — Bazel ビルドで nixpkgs 未収録のため公式インストーラを使用
 if ! command -v ctx >/dev/null 2>&1; then
