@@ -84,3 +84,6 @@ cabal.sandbox.config
 
 # PaaS
 .firebase/
+
+# claude code
+.claude/settings.local.json
