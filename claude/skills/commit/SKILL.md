@@ -27,6 +27,7 @@ allowed-tools: Bash(git *)
 
 - 1行目: 50文字以内、命令形（日本語可）
 - 本文: 「何を」ではなく「なぜ」を説明
-- フッター: `Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>` を追加
+- フッター: `Co-Authored-By: Claude <モデル名> <noreply@anthropic.com>` を追加
+  - `<モデル名>` は自分が実際に動作しているモデル名（例: `Opus 5`, `Fable 5`, `Sonnet 5`, `Haiku 4.5`）
 
 $ARGUMENTS が指定されていればそのタイプを優先。

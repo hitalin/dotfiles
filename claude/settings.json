@@ -6,7 +6,7 @@
     "PATH": "/home/taka/.proto/shims:/home/taka/.proto/bin:/home/taka/.cargo/bin:/home/taka/.local/bin:/home/taka/dotfiles/bin:/home/taka/.fly/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin:/bin:/sbin"
   },
   "attribution": {
-    "commit": "\nCo-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
+    "commit": "（下記フッターの「Opus 5」は、自分が実際に動作しているモデル名に置き換えること。例: Opus 5 / Fable 5 / Sonnet 5 / Haiku 4.5）\nCo-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
   },
   "permissions": {
     "allow": [
