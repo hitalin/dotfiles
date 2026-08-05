@@ -1,12 +1,6 @@
 [include]
   path = ./.gitconfig-priv
 
-# i0z0m 名義のリポジトリのみ work 設定を適用
-[includeIf "gitdir:~/.ghq/github.com/i0z0m/**"]
-  path = ./.gitconfig-work
-[includeIf "gitdir:~/.gwq/github.com/i0z0m/**"]
-  path = ./.gitconfig-work
-
 [commit]
 	gpgsign = true
 [gpg]
