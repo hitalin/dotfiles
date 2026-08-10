@@ -9,7 +9,7 @@ PROTO_PATH    = $(HOME)/.proto
 GNUPG_PATH    = $(HOME)/.gnupg
 HERMES_PATH   = $(HOME)/.hermes
 
-CLAUDE_LINKS  = CLAUDE.md settings.json rules skills hooks
+CLAUDE_LINKS  = CLAUDE.md settings.json rules skills hooks agents
 PROTO_LINKS   = .prototools config.toml
 GNUPG_LINKS   = gpg-agent.conf pinentry-auto.sh
 HERMES_LINKS  = config.yaml

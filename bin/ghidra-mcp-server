@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# pyghidra-mcp launcher (Kali/WSL2)
+# - GHIDRA_INSTALL_DIR / JAVA_HOME を自動検出（apt版 /usr/share/ghidra を優先、無ければ ~/opt tarball）
+# - pyghidra-mcp v0.1.12 の --project-path bug を避けるため cwd 方式でデフォルトpathを使う
+set -eu
+
+# --- GHIDRA_INSTALL_DIR 検出 ---
+if [ -z "${GHIDRA_INSTALL_DIR:-}" ]; then
+  for d in /usr/share/ghidra /opt/ghidra "$HOME"/opt/ghidra_*_PUBLIC; do
+    if [ -d "$d" ] && [ -d "$d/Ghidra" ]; then GHIDRA_INSTALL_DIR="$d"; break; fi
+  done
+fi
+export GHIDRA_INSTALL_DIR
+
+# --- JAVA_HOME 検出（apt openjdk を優先、無ければ ~/opt jdk）---
+if [ -z "${JAVA_HOME:-}" ]; then
+  if command -v java >/dev/null 2>&1; then
+    JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
+  else
+    JAVA_HOME="$(ls -d "$HOME"/opt/jdk-21* 2>/dev/null | head -1)"
+  fi
+fi
+export JAVA_HOME
+export PATH="$JAVA_HOME/bin:$HOME/.local/bin:$PATH"
+
+# Ghidra 解析は RAM 大食い: ヒープ上限を明示
+export MAXMEM="${MAXMEM:-4G}"
+
+# Ghidra の ProjectLocator は '.' 始まりのパス要素を拒否するため、
+# ~/.cache 等のドットディレクトリ配下は使えない。ドット無しの場所を使う。
+PROJDIR="$HOME/opt/pyghidra-mcp"
+mkdir -p "$PROJDIR"
+cd "$PROJDIR" || exit 1
+exec pyghidra-mcp "$@"

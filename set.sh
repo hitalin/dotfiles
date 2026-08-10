@@ -50,8 +50,13 @@ if command -v uv >/dev/null 2>&1; then
   uv tool install pwntools
   uv tool install ropper
   uv tool install ROPgadget
-  # pyghidra-mcp (AI-assisted reverse engineering)
-  # https://github.com/clearbluejar/pyghidra-mcp
+  uv tool install frida-tools     # 動的計測: frida / frida-trace
+  uv tool install volatility3     # メモリフォレンジック: vol
+  # angr(記号実行)は library なので ipython に同梱し `uvx --with angr python` で使う
+  uv tool install --with angr --with angrop --with pwntools --with ropper \
+    --with capstone --with unicorn ipython
+  # pyghidra-mcp (AI-assisted reverse engineering / Ghidra MCP server)
+  # https://github.com/clearbluejar/pyghidra-mcp  — Ghidra本体は apt(下記)で導入
   uv tool install pyghidra-mcp
   # spec-kit (Spec-Driven Development CLI; `specify` command)
   # https://github.com/github/spec-kit — 各プロジェクトに /speckit.* コマンドを注入
@@ -85,6 +90,39 @@ if command -v go >/dev/null 2>&1 && [ ! -e ~/.go/ ]; then
   go install github.com/rhysd/actionlint/cmd/actionlint@latest
   go install github.com/go-task/task/v3/cmd/task@latest
   go install github.com/jesseduffield/lazygit@latest
+fi
+
+# ── AI-CTF 環境 (Kali GNU/Linux 前提) ────────────────────────────────
+# 静的解析=Ghidra MCP / 動的解析=GDB MCP / カテゴリ別サブエージェント(claude/agents) +
+# ctf-skills を組み合わせた最先端 CTF 用構成。詳細は claude/agents/*.md 参照。
+if [ "$(. /etc/os-release 2>/dev/null; echo "$ID")" = "kali" ]; then
+  # RE/forensics ツール群（Ghidra は pyghidra-mcp の解析エンジン。openjdk も依存で入る）
+  # ※ one-gadget は apt に無く ruby gem。pwn 用 docker サンドボックス内に同梱済み。
+  if ! command -v ghidra >/dev/null 2>&1; then
+    sudo apt-get update
+    sudo apt-get install -y ghidra gdb-multiarch radare2 binwalk foremost apktool
+  fi
+fi
+
+# GDB/LLDB MCP サーバ (MDB-MCP) — 動的解析を AI から操作
+if command -v uv >/dev/null 2>&1 && [ ! -e "$HOME/opt/MDB-MCP" ]; then
+  mkdir -p "$HOME/opt"
+  git clone --depth 1 https://github.com/smadi0x86/MDB-MCP.git "$HOME/opt/MDB-MCP"
+  ( cd "$HOME/opt/MDB-MCP" && uv sync )
+fi
+
+# ctf-skills — web/pwn/crypto/rev/forensics… のカテゴリスキル集 (vendored: git追跡しない)
+# https://github.com/ljagiello/ctf-skills
+if command -v npx >/dev/null 2>&1 && [ ! -e "$HOME/.agents/skills/ctf-pwn" ]; then
+  npx --yes skills add ljagiello/ctf-skills
+fi
+
+# MCP サーバを Claude Code に登録 (user scope, 冪等)
+if command -v claude >/dev/null 2>&1; then
+  claude mcp get ghidra >/dev/null 2>&1 || \
+    claude mcp add ghidra -s user -- "$HOME/dotfiles/bin/ghidra-mcp-server"
+  claude mcp get gdb >/dev/null 2>&1 || \
+    claude mcp add gdb -s user -- uv run --directory "$HOME/opt/MDB-MCP" server.py
 fi
 
 if grep -qi microsoft /proc/version; then

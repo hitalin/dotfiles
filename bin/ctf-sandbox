@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# CTF pwn サンドボックスを起動する。カレントディレクトリを /ctf にマウントし、
+# gdb が動くよう SYS_PTRACE と seccomp=unconfined を付与する。
+#
+#   ctf-sandbox            # ubuntu 24.04 ベースで起動（イメージが無ければ自動ビルド）
+#   ctf-sandbox 22.04      # target が Ubuntu22.04(glibc2.35) 系のとき
+#
+# 環境変数 CTF_UBUNTU で既定タグを上書き可。
+set -eu
+
+TAG="${1:-${CTF_UBUNTU:-24.04}}"
+IMAGE="ctf-pwn:${TAG}"
+DOCKERFILE_DIR="$(cd "$(dirname "$0")/../ctf/pwn-sandbox" && pwd)"
+
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  echo "[ctf-sandbox] building $IMAGE (初回のみ)..." >&2
+  docker build --build-arg "UBUNTU_TAG=${TAG}" -t "$IMAGE" "$DOCKERFILE_DIR"
+fi
+
+exec docker run --rm -it \
+  -v "$PWD":/ctf -w /ctf \
+  --cap-add=SYS_PTRACE \
+  --security-opt seccomp=unconfined \
+  "$IMAGE" "${@:2}"
