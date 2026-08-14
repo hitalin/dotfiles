@@ -37,6 +37,8 @@
       "Bash(wget * | sh)",
       "Read(.env*)",
       "Edit(.env*)",
+      "Read(**/.env*)",
+      "Edit(**/.env*)",
       "Read(**/credentials*)",
       "Edit(**/credentials*)",
       "Read(**/*secret*)",
@@ -59,6 +61,11 @@
           {
             "type": "command",
             "command": "\"$HOME/.claude/hooks/pre-bash-credential-guard.sh\"",
+            "timeout": 5000
+          },
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/pre-bash-destructive-guard.sh\"",
             "timeout": 5000
           }
         ]

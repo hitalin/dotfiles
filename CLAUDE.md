@@ -14,7 +14,10 @@ dotfiles管理リポジトリ。zsh, vim, tmux, git などの設定ファイル�
 │   ├── settings.json   # 権限・フック設定
 │   ├── CLAUDE.md       # ユーザーグローバル指示
 │   ├── skills/         # カスタムSkills
-│   └── rules/          # モジュール化ルール
+│   ├── rules/          # モジュール化ルール
+│   ├── hooks/          # フックスクリプト
+│   ├── agents/         # カスタムサブエージェント
+│   └── README.md       # ハーネス構成ドキュメント
 └── .zshrc           # zsh設定
 ```
 
