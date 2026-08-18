@@ -52,6 +52,8 @@ if command -v uv >/dev/null 2>&1; then
   uv tool install ROPgadget
   uv tool install frida-tools     # 動的計測: frida / frida-trace
   uv tool install volatility3     # メモリフォレンジック: vol
+  # shodan CLI — 1.31.0 は pkg_resources 依存のため setuptools<81 を同梱
+  uv tool install --with 'setuptools<81' shodan
   # angr(記号実行)は library なので ipython に同梱し `uvx --with angr python` で使う
   uv tool install --with angr --with angrop --with pwntools --with ropper \
     --with capstone --with unicorn ipython
