@@ -50,6 +50,6 @@ uninstall:
 list:
 	@$(foreach val, $(DOTFILES), /bin/ls -dF $(val);)
 
-# 自作スキルの allowlist 漏れを検査（~/.claude/skills と ~/.config/opencode/skills）
+# 自作スキルの allowlist 漏れを検査（~/.claude/skills）
 skills-audit:
 	@claude/bin/skills-audit.sh

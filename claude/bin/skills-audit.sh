@@ -7,7 +7,7 @@
 #
 # 使い方:
 #   skills-audit.sh [SKILLS_DIR ...]
-#   引数なし → ~/.claude/skills と ~/.config/opencode/skills を検査
+#   引数なし → ~/.claude/skills を検査
 #
 # 終了コード: allowlist 漏れが1件でもあれば 1（CI/pre-commit で使える）。
 set -eu
@@ -15,7 +15,7 @@ set -eu
 # vendored には無く自作スキルにだけ現れる frontmatter フィールド＝自作の目印
 AUTHORED_MARKERS='^(user-invocable|disable-model-invocation|argument-hint|allowed-tools):'
 
-dirs="${*:-$HOME/.claude/skills $HOME/.config/opencode/skills}"
+dirs="${*:-$HOME/.claude/skills}"
 
 status=0
 for base in $dirs; do
