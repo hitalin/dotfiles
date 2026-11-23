@@ -38,6 +38,24 @@ if ! command -v ctx >/dev/null 2>&1; then
   curl -fsSL https://ctx.rs/install | sh
 fi
 
+# Unity CLI (`unity`): Editor/モジュール/プロジェクト/認証を端末から管理する公式 CLI
+# https://docs.unity.com/en-us/unity-cli — 単一バイナリを ~/.local/bin/unity に置く（要 glibc 2.34+）
+#   UNITY_CLI_SKIP_SETUP=1 : インストーラが全エージェントへ skill を自動注入するのを止め、
+#                            下で Claude Code 向けだけを明示的に入れる
+#   unity setup claude     : 公式 plugin (unity@claude-plugins-official) を user scope で導入。
+#                            `unity skill install claude-code` は ~/.claude/skills が symlink
+#                            だと書き込みを拒否するので plugin 経路を使う
+# 認証は対話が必要なので手動: `unity auth login`（CI は UNITY_SERVICE_ACCOUNT_ID/SECRET）
+if ! command -v unity >/dev/null 2>&1; then
+  curl -fsSL https://unity.com/install.sh | UNITY_CLI_SKIP_SETUP=1 bash
+  export PATH="$HOME/.local/bin:$PATH"
+  unity config update-check off
+  unity analytics opt-out
+  if command -v claude >/dev/null 2>&1; then
+    unity setup claude --non-interactive || true
+  fi
+fi
+
 if command -v rye >/dev/null 2>&1 && [ ! -e ~/.rye/ ]; then
   rye init
   rye config --set-bool behavior.use-uv=true

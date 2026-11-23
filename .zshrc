@@ -215,6 +215,18 @@ fi
 [[ -f "$_gwq_comp_cache" ]] && source "$_gwq_comp_cache"
 unset _gwq_comp_cache
 
+# unity (Unity CLI) completion (cached)
+if (( $+commands[unity] )); then
+  _unity_comp_cache="${XDG_CACHE_HOME:-$HOME/.cache}/unity_completion.zsh"
+  if [[ ! -f "$_unity_comp_cache" ]] || [[ $commands[unity] -nt "$_unity_comp_cache" ]]; then
+    unity completion zsh > "$_unity_comp_cache.tmp" 2>/dev/null \
+      && mv "$_unity_comp_cache.tmp" "$_unity_comp_cache" \
+      || rm -f "$_unity_comp_cache.tmp"
+  fi
+  [[ -f "$_unity_comp_cache" ]] && source "$_unity_comp_cache"
+  unset _unity_comp_cache
+fi
+
 # --- Moved from .zshenv (interactive-only tools) ---
 
 # starship prompt
