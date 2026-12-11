@@ -227,6 +227,18 @@ if (( $+commands[unity] )); then
   unset _unity_comp_cache
 fi
 
+# cf (Cloudflare CLI) completion (cached)
+if (( $+commands[cf] )); then
+  _cf_comp_cache="${XDG_CACHE_HOME:-$HOME/.cache}/cf_completion.zsh"
+  if [[ ! -f "$_cf_comp_cache" ]] || [[ $commands[cf] -nt "$_cf_comp_cache" ]]; then
+    cf complete zsh > "$_cf_comp_cache.tmp" 2>/dev/null \
+      && mv "$_cf_comp_cache.tmp" "$_cf_comp_cache" \
+      || rm -f "$_cf_comp_cache.tmp"
+  fi
+  [[ -f "$_cf_comp_cache" ]] && source "$_cf_comp_cache"
+  unset _cf_comp_cache
+fi
+
 # --- Moved from .zshenv (interactive-only tools) ---
 
 # starship prompt
